@@ -1,0 +1,269 @@
+# Seed list of Munich property management companies (Hausverwaltungen)
+# with pages listing available rental apartments (Mietwohnungen).
+#
+# Last updated: 2026-03-31
+#
+# Categories:
+#   - Municipal / social housing companies
+#   - State-owned housing companies
+#   - Large private housing companies
+#   - Genossenschaften (housing cooperatives)
+#   - Church-affiliated housing companies
+#   - Institutional investors with own rental portals
+
+sources:
+  # ── Municipal / Social Housing ──────────────────────────────────────
+
+  - name: "Münchner Wohnen"
+    url: "https://www.muenchner-wohnen.de"
+    listings_page: "/mieten/wohnungsangebote"
+
+  - name: "SOWON – Soziales Wohnen Online (Stadt München)"
+    url: "https://sowon.muenchen.de"
+    listings_page: "/"
+
+  # ── State-owned Housing Companies ───────────────────────────────────
+
+  - name: "BayernHeim"
+    url: "https://bayernheim.de"
+    listings_page: "/vermietung/"
+
+  # ── Large Private / Publicly Listed Companies ──────────────────────
+
+  - name: "Dawonia Real Estate"
+    url: "https://www.dawonia.de"
+    listings_page: "/de/mieten?city=M%C3%BCnchen"
+
+  - name: "Vonovia"
+    url: "https://www.vonovia.de"
+    listings_page: "/zuhause-finden"
+
+  - name: "GWG Gruppe (Stuttgart/München)"
+    url: "https://gwg-gruppe.de"
+    listings_page: "/zuhause-mieten"
+
+  - name: "WSB Bayern"
+    url: "https://wsb-bayern.de"
+    listings_page: "/immobilien-vermarktungsart/miete/"
+
+  - name: "Südhausbau"
+    url: "https://www.suedhausbau.de"
+    listings_page: "/immobilienangebote/mietangebote/liste.html"
+
+  - name: "GVG Immobilien Service"
+    url: "https://www.gvgnet.de"
+    listings_page: "/mietobjekte/"
+
+  - name: "Wohnbau GmbH"
+    url: "https://www.wohnbau-gmbh.de"
+    listings_page: "/fuer-interessenten/wohnfinder"
+
+  - name: "IGEWO"
+    url: "https://www.igewo.com"
+    listings_page: "/vermietung/mietangebote/"
+
+  - name: "Rohrer Firmengruppe"
+    url: "https://rohrer-firmengruppe.de"
+    listings_page: "/hausverwaltung/immobilien.html"
+
+  # ── Institutional Investors ─────────────────────────────────────────
+
+  - name: "BVK Immobilien (Bayerische Versorgungskammer)"
+    url: "https://www.bvk-immobilien.de"
+    listings_page: "/Wohnungen"
+
+  # ── Genossenschaften (Housing Cooperatives) ─────────────────────────
+
+  - name: "Bauverein München-Haidhausen eG"
+    url: "https://bauverein-haidhausen.de"
+    listings_page: "/wohnungsangebote"
+
+  - name: "Baugenossenschaft Hartmannshofen eG"
+    url: "https://bg-hartmannshofen.de"
+    listings_page: "/wohnungsangebote"
+
+  - name: "Eisenbahner-Baugenossenschaft München-Hbf (ebm)"
+    url: "https://ebm-muenchen.de"
+    listings_page: "/mietangebote"
+
+  - name: "wagnis eG"
+    url: "https://www.wagnis.org"
+    listings_page: "/aktuelles/freie-wohnungen.html"
+
+  - name: "Progeno Wohnungsgenossenschaft eG"
+    url: "https://progeno.de"
+    listings_page: "/freie-wohnungen/"
+
+  - name: "Verein für Volkswohnungen eG"
+    url: "https://www.vfv-muenchen.de"
+    listings_page: "/wohnungsangebote/"
+
+  - name: "mietwohnen eG"
+    url: "https://mietwohnen-eg.de"
+    listings_page: "/mietangebote"
+
+  - name: "WOGENO München eG"
+    url: "https://www.wogeno.de"
+    listings_page: "/wohnen/wohnungsvergabe.html"
+
+  - name: "Beamtenwohnungsverein München eG"
+    url: "https://bwv-muenchen.de"
+    listings_page: "/service/interessenten"
+
+  - name: "Baugenossenschaft München-Süd eG"
+    url: "https://bmseg.de"
+    listings_page: "/wohnungsbewerber"
+
+  # ── Church-affiliated Housing Companies ─────────────────────────────
+
+  - name: "ESW – Evangelisches Siedlungswerk Bayern"
+    url: "https://www.esw.de"
+    listings_page: "/freie-mietwohnungen/"
+
+  - name: "KSWM – Kath. Siedlungswerk München"
+    url: "https://www.kswm.de"
+    listings_page: "/vermietung.html"
+
+  - name: "Joseph-Stiftung"
+    url: "https://joseph-stiftung.de"
+    listings_page: "/immobilien/"
+
+  # ── Additional Large Munich Landlords ───────────────────────────────
+
+  - name: "Dawonia – Am Dülferanger (Neubau München)"
+    url: "https://muenchen-wohnung-mieten.de"
+    listings_page: "/"
+
+  - name: "GFBW Bau- und Wohnungsgesellschaft"
+    url: "https://www.gfbw-online.de"
+    listings_page: "/vermietung.html"
+
+  - name: "Hans Sieber GmbH & Co. KG"
+    url: "https://www.sieber-muenchen.de"
+    listings_page: "/wohnungen/"
+
+  - name: "Heimbau Bayern"
+    url: "https://www.heimbau-bayern.de"
+    listings_page: "/mietangebote/"
+
+  # ── Weitere Genossenschaften ──────────────────────────────────────
+
+  - name: "Wohnungsgenossenschaft München-West eG"
+    url: "https://wg-mw.de"
+    listings_page: "/unsere-wohnanlagen/"
+
+  - name: "Wohnungsgenossenschaft München-Pasing eG"
+    url: "https://wg-pasing.de"
+    listings_page: "/wohnungssuche"
+
+  - name: "Heimstättenbaugenossenschaft Pasing eG"
+    url: "https://www.hbgpasing.de"
+    listings_page: "/aktuelles/wohnungsbewerbung.html"
+
+  - name: "EBG München-West eG"
+    url: "https://ebg-muenchen-west.de"
+    listings_page: "/wohnungsangebote/"
+
+  - name: "EBG München-Ost eG"
+    url: "https://www.ebg-muenchen-ost.de"
+    listings_page: "/unsere-wohngebaeude.html"
+
+  - name: "Baugenossenschaft München von 1871 eG"
+    url: "https://www.baugen1871.de"
+    listings_page: "/wohnanlagen/uebersicht.html"
+
+  - name: "Bauverein Giesing eG"
+    url: "https://bvgiesing.de"
+    listings_page: "/wohnanlagen/"
+
+  - name: "Baugenossenschaft des Verkehrspersonals 1898 eG"
+    url: "https://bg-1898.de"
+    listings_page: "/"
+
+  - name: "VfW München eG"
+    url: "https://vfw-muenchen.de"
+    listings_page: "/"
+
+  - name: "GID München"
+    url: "https://gid-muenchen.de"
+    listings_page: "/"
+
+  - name: "Bürgerbauverein München"
+    url: "https://www.buergerbauverein-muenchen.de"
+    listings_page: "/"
+
+  # ── Weitere Private Hausverwaltungen ──────────────────────────────
+
+  - name: "Rudolf Schäfer KG"
+    url: "https://www.rudolfschaefer.de"
+    listings_page: "/vermietung-objektsuche/"
+
+  - name: "Immobilien Schneider"
+    url: "https://www.immobilienschneider.com"
+    listings_page: "/mietangebote/"
+
+  - name: "Immobilienbüro Peter Schlamp"
+    url: "https://www.immobilien-schlamp.de"
+    listings_page: "/index.php/mietangebote/wohnungen"
+
+  - name: "KLN Immobilien"
+    url: "https://kln-immobilien.de"
+    listings_page: "/vermietung-2/wohnungen/"
+
+  # ── Weitere Genossenschaften (Runde 2) ────────────────────────────
+
+  - name: "PostBG München eG"
+    url: "https://postbg-muenchen.de"
+    listings_page: "/vermietungsangebote"
+
+  - name: "IWG Isar Wohnungsbaugenossenschaft eG"
+    url: "https://www.iwg-muenchen.de"
+    listings_page: "/wohnungsangebote/"
+
+  - name: "Baugenossenschaft Reichsbahnwerk Freimann eG"
+    url: "https://brf-muenchen.de"
+    listings_page: "/mietangebote/"
+
+  - name: "WBG 1951 eG"
+    url: "https://wbg1951.de"
+    listings_page: "/wohnungsangebote"
+
+  - name: "Baugenossenschaft München-Oberwiesenfeld eG"
+    url: "https://bgmo.de"
+    listings_page: "/"
+
+  - name: "Kooperative Großstadt eG"
+    url: "https://kooperative-grossstadt.de"
+    listings_page: "/freie-wohnungen-2/"
+
+  - name: "FrauenWohnen eG"
+    url: "https://frauenwohnen.de"
+    listings_page: "/projekte/"
+
+  - name: "MARO Genossenschaft eG"
+    url: "https://www.maro-genossenschaft.de"
+    listings_page: "/projekte/"
+
+  - name: "Baugenossenschaft Ober- und Unterschleißheim eG"
+    url: "https://www.baugenossenschaft-schleissheim.de"
+    listings_page: "/immobilienangebote/mietangebote/"
+
+  # ── Weitere Institutionelle Anbieter ──────────────────────────────
+
+  - name: "Oberbayerische Heimstätte GmbH"
+    url: "https://www.oh-zuhause.de"
+    listings_page: "/mieten/"
+
+  - name: "Sedlmayr Grund und Immobilien AG"
+    url: "https://www.sedlmayr-ag.de"
+    listings_page: "/angebote/"
+
+  # ── Kleinanzeigen ─────────────────────────────────────────────────
+
+  - name: "Kleinanzeigen (München Mietwohnungen)"
+    url: "https://www.kleinanzeigen.de"
+    listings_page: "/s-wohnung-mieten/muenchen/c203l6411"
+
+  - name: "Kleinanzeigen (München Tauschwohnungen)"
+    url: "https://www.kleinanzeigen.de"
+    listings_page: "/s-tauschwohnung/muenchen/c199l6411"

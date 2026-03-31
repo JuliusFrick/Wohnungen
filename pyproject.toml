@@ -1,0 +1,24 @@
+[project]
+name = "wohnungen"
+version = "0.1.0"
+description = "Scrape Munich property management websites for available apartments"
+readme = "README.md"
+authors = [
+    { name = "Julius-finn", email = "julius-finn@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.0.0",
+    "playwright>=1.49.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "beautifulsoup4>=4.12",
+]
+
+[project.scripts]
+wohnungen = "wohnungen.main:cli"
+
+[build-system]
+requires = ["uv_build>=0.11.1,<0.12.0"]
+build-backend = "uv_build"
