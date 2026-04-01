@@ -415,3 +415,27 @@ sources:
   - name: "Kleinanzeigen (München Tauschwohnungen)"
     url: "https://www.kleinanzeigen.de"
     listings_page: "/s-tauschwohnung/muenchen/c199l6411"
+
+  # ── Private Portals ─────────────────────────────────────────────────
+
+  - name: "Wohnungsbörse.net (München)"
+    url: "https://www.wohnungsboerse.net"
+    listings_page: "/Muenchen/mieten/wohnungen"
+
+  - name: "Meinestadt München"
+    url: "https://www.meinestadt.de"
+    listings_page: "/muenchen/immobilien/wohnungen"
+
+  - name: "FAZ Immobilienmarkt (München)"
+    url: "https://immobilienmarkt.faz.net"
+    listings_page: "/suche/mieten-wohnung-in-muenchen"
+
+  # ── Known Working Sources ──────────────────────────────────────────
+
+  - name: "LPE Immobilien"
+    url: "https://inserate.lpe-immobilien.com"
+    listings_page: "/mietobjekte-lpe-inserate/"
+
+  - name: "Immobilien Schneider"
+    url: "https://www.immobilienschneider.com"
+    listings_page: "/mietangebote/"
