@@ -1,7 +1,7 @@
 # Seed list of Munich property management companies (Hausverwaltungen)
 # with pages listing available rental apartments (Mietwohnungen).
 #
-# Last updated: 2026-03-31
+# Last updated: 2026-04-01
 #
 # Categories:
 #   - Municipal / social housing companies
@@ -65,6 +65,24 @@ sources:
   - name: "Rohrer Firmengruppe"
     url: "https://rohrer-firmengruppe.de"
     listings_page: "/hausverwaltung/immobilien.html"
+
+  # ── Private Wohnungsgesellschaften ──────────────────────────────────
+
+  - name: "Deutsches Heim Wohnungsbau"
+    url: "https://dh-muenchen.de"
+    listings_page: "/vermietung/"
+
+  - name: "Ackermann Gruppe"
+    url: "https://ackermann-gruppe.de"
+    listings_page: "/hausverwaltung/miethaeuser/"
+
+  - name: "Mr. Lodge"
+    url: "https://www.mrlodge.de"
+    listings_page: "/mieten/"
+
+  - name: "Münchner Mietbörse"
+    url: "https://muenchner-mietboerse.de"
+    listings_page: "/mietwohnung/"
 
   # ── Institutional Investors ─────────────────────────────────────────
 
@@ -210,6 +228,78 @@ sources:
     url: "https://kln-immobilien.de"
     listings_page: "/vermietung-2/wohnungen/"
 
+  # ── Innenstadt-fokussierte Hausverwaltungen ───────────────────────
+  # HVs mit Schwerpunkt auf Innenstadt-Lagen (Altstadt, Maxvorstadt,
+  # Schwabing, Isarvorstadt, Glockenbach, Haidhausen, Nymphenburg)
+
+  - name: "Oertle Hausverwaltung"
+    url: "https://www.oertle-hv.de"
+    listings_page: "/mietverwaltung/"
+
+  - name: "G&S Hausverwaltung"
+    url: "https://www.gs-hv.gmbh"
+    listings_page: "/mietobjekte/"
+
+  - name: "LPE Immobilien"
+    url: "https://lpe-immobilien.com"
+    listings_page: "/mietangebote/"
+
+  - name: "Schwabinger Immobilien"
+    url: "https://www.schwabinger-immobilien.de"
+    listings_page: "/angebote/"
+
+  - name: "Landlord Immobilien Verwaltung (Glockenbach)"
+    url: "https://www.landlord-iv.de"
+    listings_page: "/mietobjekte/"
+
+  - name: "Gubelhof AG"
+    url: "https://www.hausverwaltung-gubelhof.de"
+    listings_page: "/mietobjekte/"
+
+  - name: "HIS Real Estate"
+    url: "https://www.his-realestate.de"
+    listings_page: "/mietwohnungen/"
+
+  - name: "DEBA Hausverwaltung"
+    url: "https://www.deba-hausverwaltung.de"
+    listings_page: "/mietobjekte/"
+
+  - name: "Bayerisch Grund GmbH"
+    url: "https://www.bayerisch-grund.de"
+    listings_page: "/mietwohnungen/"
+
+  - name: "Hausverwaltung am Stachus"
+    url: "https://www.hv-amstachus.de"
+    listings_page: "/mietangebote/"
+
+  - name: "Marten & Partner"
+    url: "https://martenpartner.de"
+    listings_page: "/mietangebote/"
+
+  - name: "Riedel Immobilien"
+    url: "https://www.riedel-immobilien.de"
+    listings_page: "/angebote/miete/"
+
+  - name: "Eigenschink Grundbesitz"
+    url: "https://www.eigenschink.de"
+    listings_page: "/mietwohnungen/"
+
+  - name: "Potzler Hausverwaltung"
+    url: "https://www.potzler-hausverwaltung.de"
+    listings_page: "/mietobjekte/"
+
+  - name: "Beinkofer GmbH"
+    url: "https://www.beinkofer.de"
+    listings_page: "/mietwohnungen/"
+
+  - name: "Josef Roedel KG"
+    url: "https://www.roedel-immobilien.de"
+    listings_page: "/mietangebote/"
+
+  - name: "Born Wohnungsbau"
+    url: "https://www.born-wohnungsbau.de"
+    listings_page: "/mietwohnungen/"
+
   # ── Weitere Genossenschaften (Runde 2) ────────────────────────────
 
   - name: "PostBG München eG"
@@ -247,6 +337,24 @@ sources:
   - name: "Baugenossenschaft Ober- und Unterschleißheim eG"
     url: "https://www.baugenossenschaft-schleissheim.de"
     listings_page: "/immobilienangebote/mietangebote/"
+
+  # ── Weitere Genossenschaften (Runde 3) ────────────────────────────
+
+  - name: "LWG München"
+    url: "https://www.lwg-muenchen.de"
+    listings_page: "/mietwohnungen/"
+
+  - name: "Baugenossenschaft Freie Scholle eG"
+    url: "https://www.frei-scholle.de"
+    listings_page: "/mietangebote/"
+
+  - name: "WGN München eG (Neuhausen)"
+    url: "https://www.wgn-muenchen.de"
+    listings_page: "/freie-wohnungen/"
+
+  - name: "Baugenossenschaft Neuhausen eG"
+    url: "https://www.bgn-muenchen.de"
+    listings_page: "/wohnungsangebote/"
 
   # ── Weitere Institutionelle Anbieter ──────────────────────────────
 
