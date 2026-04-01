@@ -366,6 +366,46 @@ sources:
     url: "https://www.sedlmayr-ag.de"
     listings_page: "/angebote/"
 
+  # ── Aggregatoren & Privat-Portale ─────────────────────────────────
+
+  - name: "WG-Gesucht (München Wohnungen)"
+    url: "https://www.wg-gesucht.de"
+    listings_page: "/wohnungen-in-Muenchen.90.2.1.0.html"
+
+  - name: "Immobilien.de (München)"
+    url: "https://www.immobilien.de"
+    listings_page: "/mieten/wohnung/muenchen/"
+
+  - name: "Ohne-Makler.net (München)"
+    url: "https://www.ohne-makler.net"
+    listings_page: "/immobilien/wohnung-mieten/bayern/munchen/"
+
+  - name: "Mietwohnungsboerse (München)"
+    url: "https://www.mietwohnungsboerse.de"
+    listings_page: "/Wohnung-privat-vermieten-Muenchen.htm"
+
+  - name: "Wohnung-jetzt.de (München)"
+    url: "https://www.wohnung-jetzt.de"
+    listings_page: "/muenchen"
+
+  # ── Private HVs mit Mietangeboten ─────────────────────────────────
+
+  - name: "Aigner Immobilien"
+    url: "https://aigner-immobilien.de"
+    listings_page: "/vermietung/"
+
+  - name: "Ackermann Gruppe"
+    url: "https://ackermann-gruppe.de"
+    listings_page: "/hausverwaltung/miethaeuser/"
+
+  - name: "Engel & Völkers (München Mieten)"
+    url: "https://www.engelvoelkers.com"
+    listings_page: "/de/de/immobilien/res/mieten/wohnung/bayern/muenchen"
+
+  - name: "Mr. Lodge"
+    url: "https://www.mrlodge.de"
+    listings_page: "/mieten/"
+
   # ── Kleinanzeigen ─────────────────────────────────────────────────
 
   - name: "Kleinanzeigen (München Mietwohnungen)"
