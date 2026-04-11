@@ -22,9 +22,7 @@ struct StationBoardView: View {
                 if viewModel.selectedStop != nil {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            viewModel.selectedStop = nil
-                            viewModel.departures = []
-                            viewModel.stationQuery = ""
+                            viewModel.resetToSearch()
                         } label: {
                             HStack(spacing: 4) {
                                 Image(systemName: "chevron.left")
@@ -36,7 +34,7 @@ struct StationBoardView: View {
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { Task { await viewModel.refresh() } } label: {
-                            if viewModel.isLoadingDepartures {
+                            if viewModel.isLoadingBoard {
                                 ProgressView().tint(.red)
                             } else {
                                 Image(systemName: "arrow.clockwise")
@@ -104,7 +102,7 @@ struct StationBoardView: View {
                 .foregroundStyle(.red.opacity(0.6))
             Text("Bahnhof suchen")
                 .font(.system(.title2, design: .rounded, weight: .bold))
-            Text("Gib einen Bahnhofsnamen ein,\num Abfahrten anzuzeigen.")
+            Text("Gib einen Bahnhofsnamen ein,\num Abfahrten und Ankünfte anzuzeigen.")
                 .font(.system(.body, design: .rounded))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -113,34 +111,62 @@ struct StationBoardView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // MARK: - Departure Board
+    // MARK: - Departure/Arrival Board
 
     private func departureBoardContent(for stop: Stop) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             // Station header
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("ABFAHRTEN –")
+                    Text("LIVE-TAFEL –")
                         .font(.system(.caption, design: .rounded, weight: .semibold))
                         .foregroundStyle(.secondary)
                     Text(stop.name.uppercased())
                         .font(.system(.title2, design: .rounded, weight: .heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 Spacer()
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.vertical, 10)
+
+            // Abfahrt / Ankunft toggle
+            Picker("Tafel", selection: Binding(
+                get: { viewModel.boardMode },
+                set: { viewModel.switchMode(to: $0) }
+            )) {
+                ForEach(StationBoardViewModel.BoardMode.allCases, id: \.self) { mode in
+                    Text(mode.rawValue).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
 
             Divider()
 
-            if viewModel.isLoadingDepartures && viewModel.departures.isEmpty {
+            if viewModel.isLoadingBoard && viewModel.departures.isEmpty && viewModel.arrivals.isEmpty {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.top, 60)
             } else if let error = viewModel.errorMessage {
+                ContentUnavailableView(error, systemImage: "wifi.slash")
+            } else {
+                boardList
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var boardList: some View {
+        switch viewModel.boardMode {
+        case .departures:
+            if viewModel.departures.isEmpty {
                 ContentUnavailableView(
-                    error,
-                    systemImage: "wifi.slash"
+                    "Keine Abfahrten",
+                    systemImage: "tram",
+                    description: Text("In den nächsten 2 Stunden keine Abfahrten.")
                 )
             } else {
                 List(viewModel.departures) { departure in
@@ -150,6 +176,87 @@ struct StationBoardView: View {
                 .listStyle(.insetGrouped)
                 .refreshable { await viewModel.refresh() }
             }
+
+        case .arrivals:
+            if viewModel.arrivals.isEmpty {
+                ContentUnavailableView(
+                    "Keine Ankünfte",
+                    systemImage: "tram",
+                    description: Text("In den nächsten 2 Stunden keine Ankünfte.")
+                )
+            } else {
+                List(viewModel.arrivals) { arrival in
+                    ArrivalRowView(arrival: arrival)
+                        .listRowBackground(Color(.secondarySystemGroupedBackground))
+                }
+                .listStyle(.insetGrouped)
+                .refreshable { await viewModel.refresh() }
+            }
         }
+    }
+}
+
+// MARK: - Arrival Row View
+
+struct ArrivalRowView: View {
+    let arrival: Arrival
+
+    var body: some View {
+        HStack(spacing: 12) {
+            LineBadge(line: arrival.line)
+                .frame(width: 60, alignment: .leading)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("von \(arrival.displayProvenance)")
+                    .font(.system(.body, design: .rounded, weight: .bold))
+                    .lineLimit(1)
+
+                if arrival.isCancelled {
+                    Text("Zug fällt aus")
+                        .font(.system(.caption, design: .rounded, weight: .semibold))
+                        .foregroundStyle(.red)
+                } else if arrival.isDelayed {
+                    Text("+\(arrival.effectiveDelay / 60) Min")
+                        .font(.system(.caption, design: .rounded, weight: .bold))
+                        .foregroundStyle(.orange)
+                } else {
+                    Text("Pünktlich")
+                        .font(.system(.caption, design: .rounded, weight: .medium))
+                        .foregroundStyle(.green)
+                }
+            }
+
+            Spacer()
+
+            VStack(alignment: .trailing, spacing: 1) {
+                Text("Plan")
+                    .font(.system(.caption2, design: .rounded))
+                    .foregroundStyle(.tertiary)
+                Text(DateFormatters.time(arrival.plannedWhen))
+                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .strikethrough(arrival.isDelayed, color: .secondary)
+                    .foregroundStyle(arrival.isDelayed ? .secondary : .primary)
+            }
+
+            if arrival.isDelayed || arrival.isCancelled {
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text("Real")
+                        .font(.system(.caption2, design: .rounded))
+                        .foregroundStyle(.tertiary)
+                    Text(DateFormatters.time(arrival.when))
+                        .font(.system(.subheadline, design: .rounded, weight: .bold))
+                        .foregroundStyle(arrival.isCancelled ? .red : .orange)
+                }
+            }
+
+            if let platform = arrival.displayPlatform {
+                PlatformBadgeView(
+                    platform: platform,
+                    hasChanged: arrival.hasPlatformChange
+                )
+            }
+        }
+        .padding(.vertical, 6)
+        .opacity(arrival.isCancelled ? 0.5 : 1.0)
     }
 }

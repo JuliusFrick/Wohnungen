@@ -238,4 +238,9 @@ final class MockStationService: StationServiceProtocol {
         try? await Task.sleep(nanoseconds: 500_000_000)
         return MockData.mockDepartures
     }
+
+    func fetchArrivals(stopId: String, results: Int) async throws -> [Arrival] {
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        return []
+    }
 }

@@ -10,13 +10,12 @@ struct LiveMapView: View {
         ZStack(alignment: .top) {
             // Full-screen map
             Map(initialPosition: .region(viewModel.mapRegion)) {
-                // Route polyline via MapPolyline
                 if viewModel.routeCoordinates.count >= 2 {
                     MapPolyline(coordinates: viewModel.routeCoordinates)
                         .stroke(.red.opacity(0.8), lineWidth: 3)
                 }
 
-                // Current train position
+                // Estimated train position (interpolated from schedule)
                 Annotation(viewModel.trip.lineName, coordinate: viewModel.currentCoordinate) {
                     ZStack {
                         Circle()
@@ -29,7 +28,7 @@ struct LiveMapView: View {
                     .shadow(radius: 4)
                 }
 
-                // Stop markers
+                // Stop markers colored by delay
                 ForEach(viewModel.trip.stopovers ?? [], id: \.id) { stop in
                     if let loc = stop.stop.location {
                         Annotation(stop.stop.name, coordinate: CLLocationCoordinate2D(
@@ -46,8 +45,8 @@ struct LiveMapView: View {
             .mapStyle(.standard(elevation: .flat))
             .ignoresSafeArea()
 
-            // Top overlay: title + speed/weather chips
-            VStack(spacing: 0) {
+            // Top overlay
+            VStack(spacing: 8) {
                 HStack {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark.circle.fill")
@@ -63,7 +62,7 @@ struct LiveMapView: View {
 
                     Spacer()
 
-                    // Invisible balance
+                    // balance
                     Image(systemName: "xmark.circle.fill")
                         .font(.title2)
                         .opacity(0)
@@ -71,30 +70,35 @@ struct LiveMapView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
 
-                HStack(spacing: 10) {
-                    // Weather chip
-                    HStack(spacing: 4) {
-                        Image(systemName: "cloud.fill")
-                            .font(.caption)
-                        Text("\(viewModel.temperatureCelsius)°C")
-                            .font(.system(.callout, design: .rounded, weight: .semibold))
+                // Progress bar
+                VStack(spacing: 4) {
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(Color(.systemFill))
+                                .frame(height: 4)
+                            Capsule()
+                                .fill(Color.red)
+                                .frame(width: geo.size.width * viewModel.progressFraction, height: 4)
+                        }
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    .frame(height: 4)
+                    .padding(.horizontal, 16)
 
-                    // Speed chip
-                    HStack(spacing: 4) {
-                        Image(systemName: "speedometer")
-                            .font(.caption)
-                        Text("\(viewModel.speedKmh) km/h")
-                            .font(.system(.callout, design: .rounded, weight: .semibold))
+                    HStack {
+                        Text(viewModel.trip.origin?.name ?? "")
+                            .font(.system(.caption2, design: .rounded))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Spacer()
+                        Text(viewModel.trip.destination?.name ?? "")
+                            .font(.system(.caption2, design: .rounded))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(.horizontal, 16)
                 }
-                .padding(.top, 8)
+                .padding(.top, 4)
             }
         }
         .sheet(isPresented: $showWagonSheet) {

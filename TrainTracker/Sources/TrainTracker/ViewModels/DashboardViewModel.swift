@@ -19,6 +19,10 @@ final class DashboardViewModel {
     init(trainService: TrainServiceProtocol = TrainService()) {
         self.trainService = trainService
         loadFromDisk()
+        // Refresh any previously saved trips on startup
+        if !savedTrips.isEmpty {
+            Task { await refresh() }
+        }
     }
 
     // MARK: - Intents
@@ -32,6 +36,16 @@ final class DashboardViewModel {
         saveToDisk()
         HapticManager.impact(.medium)
         liveActivityManager.startActivity(for: trip)
+    }
+
+    func addJourney(_ journey: Journey) {
+        guard !savedTrips.contains(where: { $0.id == journey.id }) else { return }
+        let saved = SavedTrip(from: journey)
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+            savedTrips.insert(saved, at: 0)
+        }
+        saveToDisk()
+        HapticManager.impact(.medium)
     }
 
     func removeTrip(id: String) {

@@ -56,6 +56,30 @@ final class StationService: StationServiceProtocol {
         }
     }
 
+    // MARK: - Arrivals
+
+    func fetchArrivals(stopId: String, results: Int = 20) async throws -> [Arrival] {
+        var components = URLComponents(
+            url: baseURL
+                .appendingPathComponent("stops")
+                .appendingPathComponent(stopId)
+                .appendingPathComponent("arrivals"),
+            resolvingAgainstBaseURL: false
+        )!
+        components.queryItems = [
+            URLQueryItem(name: "results",  value: String(results)),
+            URLQueryItem(name: "duration", value: "120")
+        ]
+        guard let url = components.url else { throw TrainServiceError.invalidURL }
+
+        let data = try await fetchData(from: url)
+        do {
+            return try decoder.decode(ArrivalsResponse.self, from: data).arrivals
+        } catch {
+            throw TrainServiceError.decodingError(underlying: error)
+        }
+    }
+
     // MARK: - Private
 
     private func fetchData(from url: URL) async throws -> Data {

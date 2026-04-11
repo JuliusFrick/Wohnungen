@@ -9,8 +9,6 @@ final class LiveMapViewModel {
     var trip: Trip
     var formation: WagonFormation?
     var currentCoordinate: CLLocationCoordinate2D
-    var speedKmh: Int = 0
-    var temperatureCelsius: Int = 0   // mocked; replace with WeatherKit in v2
     var isLoadingFormation = false
 
     private var animationTask: Task<Void, Never>?
@@ -18,14 +16,11 @@ final class LiveMapViewModel {
 
     init(trip: Trip) {
         self.trip = trip
-        // Start at origin
         let originLoc = trip.origin?.location
         self.currentCoordinate = CLLocationCoordinate2D(
             latitude:  originLoc?.latitude  ?? 52.5200,
             longitude: originLoc?.longitude ?? 13.4050
         )
-        self.speedKmh = 0
-        self.temperatureCelsius = 16  // mock weather
     }
 
     // MARK: - Lifecycle
@@ -48,7 +43,7 @@ final class LiveMapViewModel {
         )
     }
 
-    /// Polyline coordinates for route overlay (origin → stopovers → destination)
+    /// Polyline coordinates: origin → stopovers → destination
     var routeCoordinates: [CLLocationCoordinate2D] {
         var coords: [CLLocationCoordinate2D] = []
         if let loc = trip.origin?.location {
@@ -65,15 +60,22 @@ final class LiveMapViewModel {
         return coords
     }
 
+    /// Progress fraction 0…1 along the route
+    var progressFraction: Double {
+        guard let dep = trip.plannedDeparture, let arr = trip.plannedArrival else { return 0 }
+        return DelayCalculator.progressFraction(departure: dep, arrival: arr, now: Date())
+    }
+
     // MARK: - Private
 
     private func loadFormation() async {
         isLoadingFormation = true
-        formation = await wagonService.fetchFormation(trainName: trip.lineName)
+        formation = await wagonService.fetchFormation(trip: trip)
         isLoadingFormation = false
     }
 
-    /// Interpolates train position along the route over time (mock — no real position API)
+    /// Interpolates train position along known stop coordinates over time.
+    /// This is an estimate — no real-time position API is available without DB auth.
     private func startPositionAnimation() {
         animationTask?.cancel()
         animationTask = Task { @MainActor in
@@ -94,11 +96,7 @@ final class LiveMapViewModel {
                         longitude: c1.longitude + (c2.longitude - c1.longitude) * localFraction
                     )
                 }
-
-                // Mock speed: 0 at stops, 245 km/h between
-                speedKmh = fraction > 0 && fraction < 1 ? 245 : 0
-
-                try? await Task.sleep(nanoseconds: 10_000_000_000) // update every 10s
+                try? await Task.sleep(nanoseconds: 10_000_000_000)
             }
         }
     }

@@ -2,7 +2,7 @@ import Foundation
 
 /// Lightweight record persisted to UserDefaults.
 /// Stores enough info to re-fetch the live trip and display last-known state offline.
-struct SavedTrip: Codable, Identifiable {
+struct SavedTrip: Codable, Identifiable, Hashable {
     let id: String
     let lineName: String
     let originName: String

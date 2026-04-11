@@ -1,6 +1,6 @@
 import Foundation
 
-struct Stopover: Codable, Identifiable {
+struct Stopover: Codable, Identifiable, Hashable {
     let stop: Stop
     let arrival: Date?
     let plannedArrival: Date?

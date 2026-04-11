@@ -4,14 +4,23 @@ import SwiftUI
 @Observable
 final class StationBoardViewModel {
 
+    // MARK: - Board Mode
+
+    enum BoardMode: String, CaseIterable {
+        case departures = "Abfahrt"
+        case arrivals   = "Ankunft"
+    }
+
     // MARK: - State
 
     var stationQuery = ""
     var stopResults: [Stop] = []
     var selectedStop: Stop?
+    var boardMode: BoardMode = .departures
     var departures: [Departure] = []
+    var arrivals: [Arrival] = []
     var isSearchingStop = false
-    var isLoadingDepartures = false
+    var isLoadingBoard = false
     var errorMessage: String?
 
     // MARK: - Dependencies
@@ -52,24 +61,43 @@ final class StationBoardViewModel {
         selectedStop = stop
         stationQuery = stop.name
         stopResults = []
-        await loadDepartures()
+        await loadBoard()
         startPolling()
     }
 
     func refresh() async {
         HapticManager.impact(.light)
-        await loadDepartures()
+        await loadBoard()
+    }
+
+    func switchMode(to mode: BoardMode) {
+        boardMode = mode
+        Task { await loadBoard() }
+    }
+
+    func resetToSearch() {
+        pollingTask?.cancel()
+        selectedStop = nil
+        departures = []
+        arrivals = []
+        stationQuery = ""
+        errorMessage = nil
     }
 
     // MARK: - Private
 
-    private func loadDepartures() async {
+    private func loadBoard() async {
         guard let stop = selectedStop else { return }
-        isLoadingDepartures = true
+        isLoadingBoard = true
         errorMessage = nil
-        defer { isLoadingDepartures = false }
+        defer { isLoadingBoard = false }
         do {
-            departures = try await service.fetchDepartures(stopId: stop.id, results: 20)
+            switch boardMode {
+            case .departures:
+                departures = try await service.fetchDepartures(stopId: stop.id, results: 20)
+            case .arrivals:
+                arrivals = try await service.fetchArrivals(stopId: stop.id, results: 20)
+            }
         } catch {
             errorMessage = (error as? TrainServiceError)?.errorDescription
                            ?? error.localizedDescription
@@ -82,7 +110,7 @@ final class StationBoardViewModel {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 30_000_000_000) // 30s
                 guard !Task.isCancelled else { return }
-                await loadDepartures()
+                await loadBoard()
             }
         }
     }

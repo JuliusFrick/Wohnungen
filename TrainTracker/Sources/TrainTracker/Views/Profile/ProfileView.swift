@@ -73,13 +73,9 @@ struct ProfileView: View {
                     Text("Pünktlich")
                         .font(.system(.caption, design: .rounded))
                         .foregroundStyle(.secondary)
-                    HStack(spacing: 3) {
-                        Image(systemName: "arrow.up")
-                            .font(.caption2)
-                        Text("+2% vs last month")
-                            .font(.system(.caption2, design: .rounded))
-                    }
-                    .foregroundStyle(.green)
+                    Text("\(dashboardVM.savedTrips.count) Fahrten gespeichert")
+                        .font(.system(.caption2, design: .rounded))
+                        .foregroundStyle(.secondary)
                 }
 
                 Spacer()

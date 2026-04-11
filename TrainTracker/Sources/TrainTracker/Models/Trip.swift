@@ -12,7 +12,7 @@ struct TripDetailResponse: Codable {
 
 // MARK: - Trip
 
-struct Trip: Codable, Identifiable {
+struct Trip: Codable, Identifiable, Hashable {
     let id: String
     let direction: String?
     let line: Line?

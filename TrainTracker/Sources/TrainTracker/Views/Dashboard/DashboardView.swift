@@ -73,16 +73,13 @@ struct DashboardView: View {
 
     @ViewBuilder
     private func tripDetailDestination(for saved: SavedTrip) -> some View {
-        if let trip = saved.liveTrip {
-            TripDetailView(
-                viewModel: TripDetailViewModel(trip: trip)
-            )
+        if saved.isJourney, let journey = saved.liveJourney {
+            JourneyDetailView(journey: journey, onSave: {}, alreadySaved: true)
+        } else if let trip = saved.liveTrip {
+            TripDetailView(viewModel: TripDetailViewModel(trip: trip))
         } else {
-            ContentUnavailableView(
-                "Keine Live-Daten",
-                systemImage: "wifi.slash",
-                description: Text("Bitte aktualisiere die Ansicht.")
-            )
+            // Auto-fetch trip data if not yet loaded
+            AutoFetchTripDetailView(tripId: saved.id, lineName: saved.lineName)
         }
     }
 

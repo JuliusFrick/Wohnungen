@@ -8,7 +8,7 @@ struct JourneysResponse: Codable {
 
 // MARK: - Journey (multi-leg connection)
 
-struct Journey: Codable, Identifiable {
+struct Journey: Codable, Identifiable, Hashable {
     let legs: [Leg]
 
     var id: String {
@@ -43,7 +43,7 @@ struct Journey: Codable, Identifiable {
 
 // MARK: - Leg (one segment)
 
-struct Leg: Codable {
+struct Leg: Codable, Hashable {
     let tripId: String?
     let line: Line?
     let origin: Stop

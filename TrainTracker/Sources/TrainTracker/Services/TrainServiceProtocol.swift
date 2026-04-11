@@ -19,4 +19,7 @@ protocol StationServiceProtocol {
 
     /// Fetch departures from a stop
     func fetchDepartures(stopId: String, results: Int) async throws -> [Departure]
+
+    /// Fetch arrivals at a stop
+    func fetchArrivals(stopId: String, results: Int) async throws -> [Arrival]
 }

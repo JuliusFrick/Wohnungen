@@ -1,37 +1,82 @@
 import Foundation
 
-// TODO: Integrate real Wagenreihung API when stable.
-// The unofficial endpoint is: https://ist-wr.noncd.db.de/wagenreihung/1.0/{trainNumber}/{date}/{stationEva}
-// Currently returns mock data for UI development.
-
+/// Fetches train wagon formation data.
+/// Uses the unofficial DB Wagenreihung API when available.
+/// Returns nil if no data is available — WagonFormationView handles this gracefully.
 final class WagonService {
 
-    func fetchFormation(trainName: String, userWagonHint: Int? = nil) async -> WagonFormation {
-        // Simulate network latency
-        try? await Task.sleep(nanoseconds: 300_000_000)
-        return Self.mockFormation(trainName: trainName, userWagon: userWagonHint ?? 24)
+    private static let baseURL = "https://ist-wr.noncd.db.de/wagenreihung/1.0"
+
+    /// Fetches wagon formation for a trip. Returns nil on any failure.
+    func fetchFormation(trip: Trip) async -> WagonFormation? {
+        guard let trainNumber = extractTrainNumber(from: trip.lineName),
+              let departureDate = trip.plannedDeparture ?? trip.departure,
+              let originId = trip.origin?.id
+        else { return nil }
+
+        let dateStr = formatDate(departureDate)
+        let urlStr  = "\(Self.baseURL)/\(trainNumber)/\(dateStr)/\(originId)"
+        guard let url = URL(string: urlStr) else { return nil }
+
+        do {
+            var request = URLRequest(url: url, timeoutInterval: 8)
+            request.setValue("application/json", forHTTPHeaderField: "Accept")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let http = response as? HTTPURLResponse,
+                  (200..<300).contains(http.statusCode) else { return nil }
+            return parseFormation(from: data, trainName: trip.lineName)
+        } catch {
+            return nil
+        }
     }
 
-    static func mockFormation(trainName: String, userWagon: Int) -> WagonFormation {
-        let wagons: [Wagon] = (21...26).map { number in
-            let amenities: [WagonAmenity] = {
-                switch number {
-                case 21: return [.accessible]
-                case 22: return [.bike]
-                case 23: return [.quiet]
-                case 24: return [.quiet, .bistro]
-                case 25: return [.bistro]
-                case 26: return []
-                default: return []
-                }
-            }()
-            return Wagon(
-                id: number,
-                wagonClass: number <= 22 ? 1 : 2,
-                amenities: amenities,
-                isUserSeat: number == userWagon
-            )
+    // MARK: - Private
+
+    private func extractTrainNumber(from lineName: String) -> String? {
+        // "ICE 529" → "529", "RE 4" → "4"
+        let parts = lineName.trimmingCharacters(in: .whitespaces).components(separatedBy: " ")
+        guard let last = parts.last, !last.isEmpty,
+              last.allSatisfy({ $0.isNumber }) else { return nil }
+        return last
+    }
+
+    private func formatDate(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyyMMdd"
+        f.timeZone = TimeZone(identifier: "Europe/Berlin")
+        return f.string(from: date)
+    }
+
+    /// Parses the DB Wagenreihung JSON response into our WagonFormation model.
+    /// Returns nil if the response format is unexpected.
+    private func parseFormation(from data: Data, trainName: String) -> WagonFormation? {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let data = json["data"] as? [String: Any],
+              let fahrt = (data["istformation"] as? [String: Any])
+                          ?? (data["soll"] as? [String: Any]),
+              let gruppen = fahrt["allFahrzeuggruppe"] as? [[String: Any]]
+        else { return nil }
+
+        var wagons: [Wagon] = []
+        for gruppe in gruppen {
+            guard let fahrzeuge = gruppe["allFahrzeug"] as? [[String: Any]] else { continue }
+            for fahrzeug in fahrzeuge {
+                guard let numStr = fahrzeug["wagenordnungsnummer"] as? String,
+                      let num = Int(numStr)
+                else { continue }
+                let klasse = (fahrzeug["kategorie"] as? String).flatMap {
+                    $0.contains("1") ? 1 : $0.contains("2") ? 2 : nil
+                } ?? 2
+                wagons.append(Wagon(
+                    id: num,
+                    wagonClass: klasse,
+                    amenities: [],
+                    isUserSeat: false
+                ))
+            }
         }
+        guard !wagons.isEmpty else { return nil }
+        wagons.sort { $0.id < $1.id }
         return WagonFormation(id: trainName, trainName: trainName, wagons: wagons)
     }
 }
